@@ -1,0 +1,12 @@
+services:
+  searxng:
+    build: .
+    container_name: searxng
+    ports:
+      - "8888:8888"
+    # volumes:
+      # Optional: Uncomment to mount custom settings file
+      # - ./settings.yml:/etc/searxng/settings.yml:ro
+    restart: unless-stopped
+    environment:
+      - SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml
